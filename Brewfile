@@ -180,7 +180,7 @@ brew "docker-compose"
 # パスワードマネージャー
 # ブラウザのパスワードマネージャーは使わず全て1Passwordに寄せてる
 cask "1password"
-# cask "1password-cli"
+cask "1password-cli"
 
 # Spotlightの高機能版
 # Alfredでクリップボード履歴やスニペットも使ってる
@@ -252,7 +252,7 @@ cask "zoom"
 cask "obsidian"
 
 # 回路設計
-# cask "kicad"
+cask "kicad"
 
 # figma
 cask "figma"
