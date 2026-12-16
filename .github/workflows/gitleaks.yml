@@ -2,9 +2,11 @@
 name: gitleaks
 on:
   push:
+    branches: [main]
   pull_request:
 permissions:
   contents: read
+  pull-requests: read
 jobs:
   scan:
     runs-on: ubuntu-latest
