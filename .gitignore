@@ -10,3 +10,13 @@ session.json
 plugins/state/
 plugins/cache/
 *.sock
+
+# ツールが書く状態のファイル
+*.bak
+*.sock.agent
+config/herdr/session-snapshots/
+config/herdr/release-notes.json
+# gh のログイン先（アカウント名が入る）
+config/gh/hosts.yml
+# Claude Code の手元だけの設定
+.claude/settings.local.json
