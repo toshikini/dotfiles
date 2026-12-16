@@ -42,3 +42,8 @@ source ~/.zshrc
 ```
 make brew
 ```
+
+**mise**（uv・node・python などの言語とツールを入れる。uv は Homebrew ではなく mise で入れる）
+```
+mise install
+```
