@@ -1,6 +1,25 @@
-## aicro-nishihata/dotfiles
+# dotfiles
 
-### Setup macOS
+Mac の設定ファイル。`~/dotfiles` に clone し、`make link` で各設定の場所からリンクを張って使う。
+
+## 構成
+
+| 場所 | 中身 |
+|---|---|
+| `Brewfile` | Homebrew で入れるコマンドとアプリ（`make brew`） |
+| `Makefile` | `brew`（Brewfile で入れる・Brewfile にないものを消す）と `link`（設定へのリンクを張る） |
+| `zshrc`・`vimrc`・`gitconfig` | zsh・Vim・git の設定（`~/.zshrc` などにリンク） |
+| `config/` | `~/.config` にリンクする設定（alacritty・bat・gh・git・herdr・htop・lf・linearmouse・mise・nvim・sheldon・sk・skhd・yabai・zellij） |
+| `hammerspoon/` | Hammerspoon の設定（`~/.hammerspoon` にリンク） |
+| `lima/` | Lima の仮想マシンの設定 |
+| `bin/` | ふだん使う小さなコマンド |
+| `scripts/` | macOS と lf の初期設定のスクリプト |
+| `CLAUDE.md`・`.claude/` | AI エージェント（Claude Code）がこのリポジトリを直すときの決まりとスクリプト |
+| `.github/workflows/` | push と PR のたびに秘密が入っていないかを検査する（gitleaks） |
+
+どこにリンクを張るかは `Makefile` の `link` が正本。
+
+## Setup macOS
 
 **Install Homebrew**
 ```bash
@@ -10,7 +29,7 @@
 **Git Clone to ~/dotfiles**
 ```
 cd ~
-git clone https://github.com/aicro-nishihata/dotfiles.git
+git clone https://github.com/toshikini/dotfiles.git
 ```
 
 **Link config file**
@@ -19,7 +38,7 @@ make link
 source ~/.zshrc
 ```
 
-**brew**
+**brew**（Brewfile にないアプリは消える）
 ```
 make brew
 ```
