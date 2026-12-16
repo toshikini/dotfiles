@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(git push *--force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * -f*)",
+      "Bash(sudo *)",
+      "Bash(rm -rf *)",
+      "Bash(rm -fr *)",
+      "Bash(make brew*)",
+      "Bash(make link*)",
+      "Bash(brew bundle cleanup*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|mcp__.*__(create_pull_request|merge_pull_request)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/scripts/require-review.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
