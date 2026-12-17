@@ -100,6 +100,11 @@ brew "mozjpeg"
 
 # Claude Code
 cask "claude-code"
+cask "claude"
+
+# gcloud command
+cask "gcloud-cli"
+
 
 ############################
 # プログラミング言語のバージョン管理ツール
@@ -208,7 +213,7 @@ brew "yt-dlp"
 brew "ffmpeg"
 
 # スクリーンショットアノテーションツール
-cask "cleanshot"
+# cask "cleanshot"
 
 # マウスを快適に使うために
 # cask "mac-mouse-fix"
@@ -221,7 +226,7 @@ cask "cleanshot"
 # cask "chatgpt-atlas"
 
 # Jump Desktop
-# cask "jump-desktop-connect"
+cask "jump-desktop-connect"
 
 # App Cleaner
 cask "appcleaner"
@@ -249,6 +254,7 @@ cask "zoom"
 # タブをサイド表示にできるのでWebアプリのタブをピンしても気にならないので気に入ってる
 # これを入れてから個別にChrome、Slack、Google Chat、Mailのアプリは使わなくなった
 # cask "brave-browser"
+cask "google-chrome"
 
 # Markdownエディタ
 # Notion -> Craftと使ってきて今はObsidianをiCloudで同期して使ってる
