@@ -16,6 +16,8 @@ plugins/cache/
 *.sock.agent
 config/herdr/session-snapshots/
 config/herdr/release-notes.json
+# gcloud の認証情報とログイン状態
+/config/gcloud/
 # gh のログイン先（アカウント名が入る）
 config/gh/hosts.yml
 # Claude Code の手元だけの設定
