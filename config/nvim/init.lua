@@ -9,7 +9,7 @@ require("core.keymaps")
 
 -- lazy.nvim (プラグインマネージャー) の自動インストール設定
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if not vim.loop.fs_stat(lazypath) then
+if not (vim.uv or vim.loop).fs_stat(lazypath) then
   vim.fn.system({
     "git",
     "clone",
@@ -21,5 +21,5 @@ if not vim.loop.fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
--- lua/plugins/init.lua に書いたプラグインリストを読み込む
+-- lua/plugins/ にあるプラグインの設定をすべて読み込む
 require("lazy").setup("plugins")

@@ -8,3 +8,6 @@ poetry = "latest"
 python = "latest"
 ruby = "latest"
 uv = "latest"
+
+# lf のプレビューで Excel を CSV にして見る（config/lf/preview.sh）
+"pipx:xlsx2csv" = "latest"

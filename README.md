@@ -8,12 +8,12 @@ Mac の設定ファイル。`~/dotfiles` に clone し、`make link` で各設�
 |---|---|
 | `Brewfile` | Homebrew で入れるコマンドとアプリ（`make brew`） |
 | `Makefile` | `brew`（Brewfile で入れる・Brewfile にないものを消す）と `link`（設定へのリンクを張る） |
-| `zshrc`・`vimrc`・`gitconfig` | zsh・Vim・git の設定（`~/.zshrc` などにリンク） |
-| `config/` | `~/.config` にリンクする設定（alacritty・bat・gh・git・herdr・htop・lf・linearmouse・mise・nvim・sheldon・sk・skhd・yabai・zellij） |
+| `zshrc`・`gitconfig` | zsh・git の設定（`~/.zshrc` などにリンク） |
+| `config/` | `~/.config` にリンクする設定（alacritty・bat・gh・git・herdr・htop・lf・linearmouse・mise・nvim・sheldon・sk・zellij） |
 | `hammerspoon/` | Hammerspoon の設定（`~/.hammerspoon` にリンク） |
 | `lima/` | Lima の仮想マシンの設定 |
-| `bin/` | ふだん使う小さなコマンド |
-| `scripts/` | macOS と lf の初期設定のスクリプト |
+| `bin/` | ふだん使う小さなコマンド（Python のものは uv で動く） |
+| `scripts/` | macOS の初期設定のスクリプト（`scripts/setup_macOS.sh`） |
 | `CLAUDE.md`・`.claude/` | AI エージェント（Claude Code）がこのリポジトリを直すときの決まりとスクリプト |
 | `.github/workflows/` | push と PR のたびに秘密が入っていないかを検査する（gitleaks） |
 
@@ -43,7 +43,7 @@ source ~/.zshrc
 make brew
 ```
 
-**mise**（uv・node・python などの言語とツールを入れる。uv は Homebrew ではなく mise で入れる）
+**mise**（uv・node・python などの言語とツールと、lf のプレビューで使う xlsx2csv を入れる。uv は Homebrew ではなく mise で入れる）
 ```
 mise install
 ```

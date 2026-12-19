@@ -2,12 +2,6 @@
 # 環境変数
 #################################
 
-# volta
-# export VOLTA_HOME="$HOME/.volta"
-
-# voltaでpnpmを使う。pnpmは実験的機能なのでこの設定が必要
-# export VOLTA_FEATURE_PNPM=1
-
 export HOMEBREW_BREWFILE=~/dotfiles/Brewfile
 export EDITOR='nvim'
 alias vi="nvim"
@@ -20,43 +14,29 @@ alias vim="nvim"
 # PATH
 #################################
 
-export PATH="$VOLTA_HOME/bin:$PATH"
-export PATH="$HOME/.pyenv/bin:$PATH"
 export PATH="/usr/local/bin:$PATH"
 export PATH="$HOME/bin:$PATH"
-export PATH="$HOME/.cargo/bin:$PATH"
+
+# rustup-initでインストールしたRustを有効にする（~/.cargo/bin をPATHに足す）
+[[ -f ~/.cargo/env ]] && source ~/.cargo/env
+
 export PATH="/opt/homebrew/share/google-cloud-sdk/bin:$PATH"
 
-# asdfを読み込む
-export ASDF_DATA_DIR="$HOME/.asdf"
-export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
+# brewで入れたコマンドのパスを通す（brewのコマンドを上のものより優先する）
+eval "$(/opt/homebrew/bin/brew shellenv)"
 
-# miseを読み込む
+# 言語とツールはmiseで入れる（asdf・pyenv・voltaから移行済み）
 eval "$(mise activate zsh)"
 
 #################################
 # 設定読み込み
 #################################
 
-# brewで入れたコマンドのパスを通す
-eval $(/opt/homebrew/bin/brew shellenv)
-
 # zshプラグインマネージャーのsheldonを有効にする
 eval "$(sheldon source)"
 
 # zshのプロンプトをかっこよくする
 eval "$(starship init zsh)"
-
-# pyenvとvirtualenvを有効にする
-# eval "$(pyenv init -)"
-# eval "$(pyenv virtualenv-init -)"
-
-# asdfを読み込む
-# 下記は2025/02/12動かないのでPATHに書き換え
-# source $(brew --prefix asdf)/libexec/asdf.sh
-
-# rustup-initでインストールしたRustを有効にする
-[[ -f ~/.cargo/env ]] && source ~/.cargo/env
 
 
 #################################
@@ -110,29 +90,17 @@ bindkey '^F' forward-word
 # 入力補完
 #################################
 
-# asdfの補完パスをfpath(zsh用のシェル関数や補完関数を探すディレクトリ)に追加
-fpath+=($(brew --prefix asdf)/etc/bash_completion.d)
-
 # brewの補完パスをfpathに追加
-fpath+=($(brew --prefix)/share/zsh/site-functions)
+fpath+=("$HOMEBREW_PREFIX/share/zsh/site-functions")
 
 # completion
 autoload -Uz compinit
 compinit
 
-# 大文字小文字無視
-zstyle ':completion:*' matcher-list 'm:{[:lower:][:upper:]}={[:upper:][:lower:]}'
-
-# 大文字のときは小文字を無視
-zstyle ':completion:*' matcher-list 'm:{[:lower:]}={[:upper:]}'
-
-# 大文字見つからなければ小文字
-zstyle ':completion:*' matcher-list 'm:{[:lower:]}={[:upper:]}' '+m:{[:upper:]}={[:lower:]}'
-
-# みつからなければ文字種無視
-zstyle ':completion:*' matcher-list '' 'm:{[:lower:][:upper:]}={[:upper:][:lower:]}'
-
-# 通常補完 -> （小文字 -> 大文字） -> （小文字 -> 大文字 + 大文字 -> 小文字）.
+# 大文字・小文字の補完
+# 1. そのまま探す
+# 2. 見つからなければ、小文字を大文字にも当てる
+# 3. それでも見つからなければ、大文字も小文字に当てる（大文字小文字を無視）
 zstyle ':completion:*' matcher-list '' 'm:{[:lower:]}={[:upper:]}' '+m:{[:upper:]}={[:lower:]}'
 
 
@@ -165,9 +133,7 @@ esac
 
 # cdと同時にpwdとls
 function cdpwdls() {
-  \cd $1;
-  pwd;
-  ls;
+  builtin cd "$@" && pwd && ls
 }
 alias cd=cdpwdls
 
