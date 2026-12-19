@@ -14,15 +14,15 @@ alias vim="nvim"
 # PATH
 #################################
 
-# brewで入れたコマンドのパスを通す（HOMEBREW_PREFIX もここで決まるので最初に読む）
-eval "$(/opt/homebrew/bin/brew shellenv)"
-
 export PATH="/usr/local/bin:$PATH"
 export PATH="$HOME/bin:$PATH"
-export PATH="$HOMEBREW_PREFIX/share/google-cloud-sdk/bin:$PATH"
+export PATH="/opt/homebrew/share/google-cloud-sdk/bin:$PATH"
 
 # rustup-initでインストールしたRustを有効にする（~/.cargo/bin をPATHに足す）
 [[ -f ~/.cargo/env ]] && source ~/.cargo/env
+
+# brewで入れたコマンドのパスを通す（brewのコマンドを上のものより優先する）
+eval "$(/opt/homebrew/bin/brew shellenv)"
 
 # 言語とツールはmiseで入れる（asdf・pyenv・voltaから移行済み）
 eval "$(mise activate zsh)"

@@ -6,7 +6,7 @@
 #
 # 注意:
 #   - 起動音の設定で sudo のパスワードを聞かれる
-#   - Dock と SystemUIServer を再起動する
+#   - Dock・SystemUIServer・Finder を再起動する
 
 set -euo pipefail
 
