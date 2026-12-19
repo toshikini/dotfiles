@@ -1,6 +1,16 @@
-#!/bin/bash
+#!/usr/bin/env bash
+# setup_macOS.sh — macOS の設定（音・Dock・Finder・キーボード）を defaults で書き換える
+#
+# 使い方:
+#   scripts/setup_macOS.sh
+#
+# 注意:
+#   - 起動音の設定で sudo のパスワードを聞かれる
+#   - Dock と SystemUIServer を再起動する
 
-# macOS出なければ終了
+set -euo pipefail
+
+# macOSでなければ終了
 if [ "$(uname)" != "Darwin" ] ; then
   echo 'Not macOS!'
   exit 1
@@ -54,13 +64,13 @@ killall Dock
 
 ###############################################
 # Finder
-# ###############################################
+###############################################
 
 # 拡張子まで表示する設定
 defaults write NSGlobalDomain AppleShowAllExtensions -bool true
 
 # 隠しファイルを表示する設定
-defaults write com.apple.Finder AppleShowAllFiles -bool true
+defaults write com.apple.finder AppleShowAllFiles -bool true
 
 # Finderウィンドウ下部のパスバーを表示する設定
 defaults write com.apple.finder ShowPathbar -bool true
@@ -81,26 +91,25 @@ defaults write NSGlobalDomain KeyRepeat -int 3
 defaults write NSGlobalDomain InitialKeyRepeat -int 20
 
 # 入力時の自動スペル修正を無効化する
-defaults write NSAutomaticSpellingCorrectionEnabled -bool false
+defaults write NSGlobalDomain NSAutomaticSpellingCorrectionEnabled -bool false
 
 # Web入力エリアでの自動スペル修正を無効化する
-defaults write WebAutomaticSpellingCorrectionEnabled -bool false
+defaults write NSGlobalDomain WebAutomaticSpellingCorrectionEnabled -bool false
 
 # 自動大文字変換（文頭などの大文字化）を無効化する
-defaults write NSAutomaticCapitalizationEnabled -bool false
+defaults write NSGlobalDomain NSAutomaticCapitalizationEnabled -bool false
 
 # ダブルスペースでピリオド変換する機能を無効化する
-defaults write NSAutomaticPeriodSubstitutionEnabled -bool false
+defaults write NSGlobalDomain NSAutomaticPeriodSubstitutionEnabled -bool false
 
 # 入力時のダッシュへの自動変換を無効化する
-defaults write NSAutomaticDashSubstitutionEnabled -bool false
+defaults write NSGlobalDomain NSAutomaticDashSubstitutionEnabled -bool false
 
 # 入力時のクォート（引用符）の自動変換を無効化する
-defaults write NSAutomaticQuoteSubstitutionEnabled -bool false
+defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled -bool false
 
 # 日本語入力のライブ変換を無効化する
 defaults write com.apple.inputmethod.Kotoeri 'JIMPrefLiveConversionKey' -bool false
 
-
-
-
+# Finderの設定を反映
+killall Finder
