@@ -1,4 +1,14 @@
-#!/usr/bin/env python
+#!/usr/bin/env -S uv run --script
+# movepermonth — フォルダの中の写真・動画を、作った月ごとのフォルダ（例：2025年08月）に分け、
+# ファイル名の先頭に日付（例：20250813_）を付けて移す
+#
+# 使い方:
+#   movepermonth <フォルダ>
+#
+# /// script
+# requires-python = ">=3.9"
+# dependencies = []
+# ///
 
 import os
 import sys
@@ -25,7 +35,7 @@ for filename in os.listdir(source_dir):
         creation_time = stat.st_birthtime
         date = datetime.fromtimestamp(creation_time)
 
-        # 「YYYY-MM」形式のフォルダ名
+        # 「YYYY年MM月」形式のフォルダ名
         folder_name = date.strftime('%Y年%m月')
 
         file_prefix = date.strftime('%Y%m%d_')
