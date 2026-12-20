@@ -1,14 +1,25 @@
-#!/usr/bin/env python
+#!/usr/bin/env -S uv run --script
+# pptx2txt — PowerPoint（.pptx）の文字と表を、ページごとにテキストで出す
+#
+# 使い方:
+#   pptx2txt <ファイル1.pptx> [<ファイル2.pptx> ...]
+#   lf のプレビュー（config/lf/preview.sh）からも呼ばれる
+#
+# /// script
+# requires-python = ">=3.9"
+# dependencies = ["python-pptx"]
+# ///
+
+import sys
 
 import pptx
-import sys
 
 # コマンドライン引数を取得
 args = sys.argv[1:]
 
 # 引数がない場合は終了
 if not args:
-    print("Usage: python script.py <file1.pptx> <file2.pptx> ...")
+    print("Usage: pptx2txt <file1.pptx> <file2.pptx> ...")
     sys.exit(1)
 
 # 指定された各ファイルに対して処理を行う

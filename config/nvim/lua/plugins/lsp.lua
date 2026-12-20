@@ -20,7 +20,7 @@ return {
     event = { "BufReadPre", "BufNewFile" },
     -- キーバインド
     keys = {
-      { "<C-space>", "<csonmd>lua vim.lsp.completion.get()<CR>", mode = "i", desc = "手動補完トリガー" },
+      { "<C-space>", "<cmd>lua vim.lsp.completion.get()<CR>", mode = "i", desc = "手動補完トリガー" },
       { "gd", "<cmd>lua vim.lsp.buf.definition()<CR>", desc = "定義へジャンプ" },
       { "M", "<cmd>lua vim.lsp.buf.hover()<CR>", desc = "ドキュメント表示" },
       { "gr", "<cmd>lua vim.lsp.buf.references()<CR>", desc = "参照箇所を表示" },

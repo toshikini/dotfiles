@@ -83,11 +83,11 @@ brew "bat"
 
 # pdfの中身を見るために
 # lfのプレビューで使用する
-# brew "poppler"
+brew "poppler"
 
 # 画像をターミナルで表示するために
 # lfのプレビューで使用する
-# brew "chafa"
+brew "chafa"
 
 # pngのファイルサイズを削減する
 # brew "pngquant"
@@ -233,17 +233,6 @@ cask "appcleaner"
 
 # zoom
 cask "zoom"
-
-
-############################
-# タイル型ウインドウマネージャー yabai
-############################
-
-# tap "koekeishiya/formulae"
-# brew "yabai"
-
-# yabaiをショートカットで使うために入れる
-# brew "skhd"
 
 
 ############################
