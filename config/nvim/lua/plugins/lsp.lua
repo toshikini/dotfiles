@@ -41,7 +41,7 @@ return {
       require("mason-lspconfig").setup({
         ensure_installed = {
           "ts_ls", "rust_analyzer", "gopls", "html", "cssls",
-          "ruby_lsp", "pyright", "lua_ls",
+          "ruby_lsp", "pyright", "lua_ls", "terraformls",
         },
       })
 

@@ -43,7 +43,7 @@ source ~/.zshrc
 make brew
 ```
 
-**mise**（uv・node・python などの言語とツールと、lf のプレビューで使う xlsx2csv を入れる。uv は Homebrew ではなく mise で入れる）
+**mise**（uv・node・python・terraform などの言語とツールと、lf のプレビューで使う xlsx2csv を入れる。uv は Homebrew ではなく mise で入れる）
 ```
 mise install
 ```

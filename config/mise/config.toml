@@ -9,5 +9,11 @@ python = "latest"
 ruby = "latest"
 uv = "latest"
 
+# Terraform は Homebrew 本体の formula が無効になったので mise で入れる
+# リポジトリごとにバージョンを固定するときは、そのリポジトリの mise.toml に書く
+terraform = "latest"
+# Terraform の静的チェック
+tflint = "latest"
+
 # lf のプレビューで Excel を CSV にして見る（config/lf/preview.sh）
 "pipx:xlsx2csv" = "latest"
