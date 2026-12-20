@@ -7,6 +7,10 @@ export EDITOR='nvim'
 alias vi="nvim"
 alias vim="nvim"
 
+# terraform のプロバイダをプロジェクト間で使い回す（フォルダがないとキャッシュされない）
+export TF_PLUGIN_CACHE_DIR="$HOME/.cache/terraform/plugin-cache"
+[[ -d "$TF_PLUGIN_CACHE_DIR" ]] || mkdir -p "$TF_PLUGIN_CACHE_DIR"
+
 # gitにpushしたくない環境変数は別ファイルに書いて.zshrcからインポート
 [[ -f ~/.env ]] && source ~/.env
 
@@ -102,6 +106,10 @@ compinit
 # 2. 見つからなければ、小文字を大文字にも当てる
 # 3. それでも見つからなければ、大文字も小文字に当てる（大文字小文字を無視）
 zstyle ':completion:*' matcher-list '' 'm:{[:lower:]}={[:upper:]}' '+m:{[:upper:]}={[:lower:]}'
+
+# terraform の補完（terraform 自身が bash 形式の補完を持っている）
+autoload -U +X bashcompinit && bashcompinit
+complete -o nospace -C terraform terraform
 
 
 #################################

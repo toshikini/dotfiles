@@ -117,6 +117,9 @@ cask "gcloud-cli"
 # さらにasdfからmiscに移行
 brew "mise"
 
+# Terraform も mise で入れる（config/mise/config.toml）
+# Homebrew 本体の terraform はライセンス変更で 1.5.7 のまま止まり、無効になった
+
 ############################
 # Python
 ############################
