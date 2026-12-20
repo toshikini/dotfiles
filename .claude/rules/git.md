@@ -35,6 +35,27 @@ PR を作る前、PR にコミットを足して push する前、マージの�
 - squash merge する。`gh pr merge <番号> --squash` で打つ（`--delete-branch` は付けない）。マージしたら `gh pr view` で `MERGED` を確かめ、`main` に戻ってから、手元のブランチを `git branch -D` で消す（リモートは自動で消える）
 - PR のマージ以外のコメントは指摘として扱う（[issue.md](issue.md) の「コメントへの対応」）
 
+## マージ後の Mac への反映
+
+マージしただけでは、Mac の `~/dotfiles` は古いまま。マージしたら、続けて Mac に反映する（Mac には Remote Control で入る）。
+
+1. 何が変わるかを先に伝える（PR で変えたファイルと、下の表で打つコマンド）
+2. `~/dotfiles` で `main` を pull する。未コミットの変更と、その PR で追跡から外したファイル（pull すると手元から消える）を退避してから pull し、戻す
+3. 変えたファイルに合わせてコマンドを打つ
+
+| 変えたもの | 打つコマンド |
+|---|---|
+| `config/mise/config.toml` | `mise install` |
+| `Brewfile` | `brew bundle`（入れるだけ）。Brewfile にないものを消す `make brew` は、確かめてから打つ |
+| `Makefile` の `link` | `make link` は確かめてから打つ |
+| `zshrc` | 開いているシェルには効かない。新しいタブを開いてもらうよう伝える |
+| `config/nvim` のプラグイン・LSP | 次に nvim を開いたときに lazy.nvim・mason が入れる。伝えるだけ |
+| それ以外の `config/` | リンクなので pull だけで効く |
+
+4. 反映したことと、持ち主にしてほしいこと（新しいタブを開くなど）を伝える
+
+PR の説明の「何を変えたか」の最後に `### マージ後に Mac ですること` を書き、この表から打つコマンドを並べる（なければ「pull だけ」）。
+
 ## コメントの形
 
 Issue と PR に書くコメントは、通知の冒頭だけで持ち主が何をすればよいかがわかる形にする。
